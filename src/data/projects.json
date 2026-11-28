@@ -40,19 +40,6 @@
   },
   {
     "id": "project-4",
-    "title": "OpEx Studio (Takeda × EY)",
-    "description": "An enterprise operational expenditure forecasting suite featuring Dynamic Time Warping model routing and hyperparameter optimization.",
-    "longDescription": "Built an enterprise financial planning forecasting system using Dynamic Time Warping (DTW) to cluster spend profiles and pair them with optimal time-series forecasting models (ARIMA, SARIMA, Prophet, LightGBM) with Optuna hyperparameter optimization.",
-    "techStack": ["Python", "LightGBM", "Prophet", "statsmodels", "DTW", "Optuna", "FastAPI"],
-    "thumbnailImage": "/projects/opex-studio.svg",
-    "images": ["/projects/opex-studio.svg"],
-    "liveUrl": "",
-    "githubUrl": "https://github.com/sanchiitchaudhary",
-    "featured": true,
-    "category": "ML/AI"
-  },
-  {
-    "id": "project-5",
     "title": "AI JobMatch Recommendation System",
     "description": "A production-grade job matching platform featuring 384-dim Sentence Transformers embeddings, pgvector semantic search, and hybrid multi-factor scoring.",
     "longDescription": "Engineered an end-to-end vector matching platform combining dense Sentence Transformers (384-dimensional embeddings) stored in PostgreSQL with pgvector, a weighted 5-factor scoring engine (semantic, skills, experience, location, education), Pydantic V2 resume parsing with prompt injection defenses, and cached LLM match explanations.",

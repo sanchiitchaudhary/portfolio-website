@@ -10,12 +10,12 @@ export default function Experience() {
       company: 'EY (Ernst & Young)',
       duration: 'May 2026 — Jul 2026',
       badge: 'Machine Learning & Platforms',
-      description: 'Built full-stack ML platforms for internal tooling and client engagements. Led development of the EY ML Playground and OpEx Studio forecasting suite.',
+      description: 'Built full-stack ML platforms for internal tooling and enterprise workflows. Led development of the EY ML Playground full-pipeline machine learning suite.',
       points: [
         'Architected EY ML Playground: full-pipeline no-code ML platform for automated data audit, feature engineering, and model tuning.',
-        'Engineered OpEx Studio for Takeda×EY engagement: implemented dynamic DTW model routing across time-series forecasting models (ARIMA, Prophet, LightGBM).'
+        'Engineered multi-scenario predictions hub, automated model leaderboards, and hyperparameter optimization via scikit-optimize.'
       ],
-      techUsed: ['React', 'FastAPI', 'PostgreSQL', 'Python', 'statsmodels', 'pmdarima', 'LightGBM', 'Optuna', 'Recharts']
+      techUsed: ['React', 'FastAPI', 'PostgreSQL', 'Python', 'statsmodels', 'pmdarima', 'scikit-optimize', 'Recharts']
     },
     {
       index: '02',
@@ -36,16 +36,16 @@ export default function Experience() {
     {
       index: '03',
       type: 'EDUCATION',
-      role: 'B.Tech — Computer Science & Engineering',
-      company: 'Computer Science & Engineering',
+      role: 'B.Tech — Information Technology',
+      company: 'Information Technology',
       duration: 'Graduation Year 2027',
       badge: 'Academic Foundations',
-      description: 'Focused on algorithms, data structures, software engineering, machine learning, and database management systems.',
+      description: 'Focused on algorithms, data structures, software engineering, machine learning, information systems, and database management systems.',
       points: [
-        'Coursework: Data Structures & Algorithms, Operating Systems, Computer Networks, Machine Learning, Database Management Systems.',
+        'Coursework: Data Structures & Algorithms, Operating Systems, Computer Networks, Machine Learning, Database Management Systems, Information Systems.',
         'Hands-on research and engineering in AI agents, full-stack systems, and predictive ML models.'
       ],
-      techUsed: ['Computer Science', 'Algorithms', 'Machine Learning', 'Software Architecture', 'System Design']
+      techUsed: ['Information Technology', 'Algorithms', 'Machine Learning', 'Software Architecture', 'System Design']
     }
   ];
 

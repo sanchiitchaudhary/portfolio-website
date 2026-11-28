@@ -141,55 +141,8 @@ export const projectsData = [
     ]
   },
   {
-    id: 'opex-studio',
-    number: '04',
-    category: 'Enterprise Forecasting System',
-    title: 'OpEx Studio (Takeda × EY)',
-    description: 'An enterprise operational expenditure forecasting suite featuring Dynamic Time Warping (DTW) model routing across ARIMA, SARIMA, Prophet, LightGBM, and Optuna hyperparameter optimization.',
-    techStack: ['Python', 'LightGBM', 'Prophet', 'statsmodels', 'DTW', 'Optuna', 'FastAPI'],
-    githubUrl: 'https://github.com/sanchitchaudhary',
-    liveUrl: '',
-    image: '/projects/opex-studio.svg',
-    problem: 'Pharmaceutical financial operational planning required accurate time-series forecasting across thousands of non-stationary spend categories.',
-    approach: 'Built a dynamic model selection engine using Dynamic Time Warping to automatically pair cost categories with optimal forecasting algorithms.',
-    features: [
-      'Dynamic Time Warping (DTW) spent-curve pattern clustering',
-      'Multi-model ensemble (ARIMA, SARIMA, Prophet, LightGBM)',
-      'Automated hyperparameter tuning with Optuna',
-      'Confidence interval calculation & anomaly detection',
-      'Client executive dashboard for spend variance analysis'
-    ],
-    architectureStages: [
-      {
-        stage: '01',
-        title: 'Spend Ingestion',
-        description: 'Cleanses enterprise financial ledgers and categorizes operational expenditure streams.'
-      },
-      {
-        stage: '02',
-        title: 'DTW Routing',
-        description: 'Computes Dynamic Time Warping distance metrics to match spend curves with structural model families.'
-      },
-      {
-        stage: '03',
-        title: 'Model Training',
-        description: 'Parallelizes model fitting across ARIMA, Prophet, and LightGBM models for each expense stream.'
-      },
-      {
-        stage: '04',
-        title: 'Optuna Search',
-        description: 'Performs automated parameter optimization to minimize Out-Of-Sample forecast error (MAPE).'
-      },
-      {
-        stage: '05',
-        title: 'Executive Output',
-        description: 'Exports forecasts with confidence intervals directly into enterprise planning interfaces.'
-      }
-    ]
-  },
-  {
     id: 'ai-job-recommendation',
-    number: '05',
+    number: '04',
     category: 'Full-Stack AI Semantic Recommendation Engine',
     title: 'AI JobMatch Recommendation System',
     description: 'A production-grade job recommendation platform featuring 384-dimensional Sentence Transformers embeddings, PostgreSQL pgvector semantic search, weighted hybrid scoring, and LLM-powered match explanations.',

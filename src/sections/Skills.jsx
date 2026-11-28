@@ -11,11 +11,10 @@ export default function Skills() {
       subtitle: 'Models, Agents & Forecasting',
       focus: 'FOCUS / Model Architecture & Automated ML',
       description: 'Building full-pipeline machine learning platforms, time-series forecasting algorithms, hyperparameter optimization, and ReAct agent workflows.',
-      technologies: ['Python', 'FastAPI', 'Sentence Transformers', 'PyTorch', 'statsmodels', 'pmdarima', 'scikit-optimize', 'LightGBM', 'Optuna', 'Prophet', 'DTW Clustering'],
+      technologies: ['Python', 'FastAPI', 'Sentence Transformers', 'PyTorch', 'statsmodels', 'pmdarima', 'scikit-optimize', 'LightGBM', 'Optuna', 'Prophet'],
       appliedProjects: [
         { name: 'AI JobMatch Recommendation', href: '#project-ai-job-recommendation' },
         { name: 'EY ML Playground', href: '#project-ey-ml-playground' },
-        { name: 'OpEx Studio (Takeda)', href: '#project-opex-studio' },
         { name: 'ATS Resume Scanner', href: '#project-ats-resume-scanner' }
       ]
     },

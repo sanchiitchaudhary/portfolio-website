@@ -81,10 +81,6 @@ export default function RecruiterModal({ isOpen, onClose }) {
                 <FiCheckCircle className="text-emerald-400 mt-0.5 shrink-0" />
                 <span><strong>EY ML Playground:</strong> Architected full-pipeline no-code ML platform for automated data audits, feature selection, and forecast visualization.</span>
               </li>
-              <li className="flex items-start gap-2.5 p-3 rounded-lg bg-[#080c09] border border-[#1f2e24]">
-                <FiCheckCircle className="text-emerald-400 mt-0.5 shrink-0" />
-                <span><strong>OpEx Studio (Takeda × EY):</strong> Implemented Dynamic Time Warping (DTW) model routing across time-series forecasting models (ARIMA, Prophet, LightGBM).</span>
-              </li>
             </ul>
           </div>
         </div>

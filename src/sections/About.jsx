@@ -53,7 +53,7 @@ export default function About() {
           </p>
 
           <p className="text-sm text-gray-400">
-            During my AI/ML Internship at <strong className="text-emerald-300">EY (Ernst & Young)</strong>, I architected the <strong className="text-emerald-300">EY ML Playground</strong> — a full-pipeline no-code ML platform that automates data audits, target selections, hyperparameter tuning, and forecast visualisations. I also engineered <strong className="text-emerald-300">OpEx Studio</strong> for a Takeda × EY consulting engagement, integrating Dynamic Time Warping (DTW) to route time-series spend curves across ARIMA, Prophet, and LightGBM models.
+            During my AI/ML Internship at <strong className="text-emerald-300">EY (Ernst & Young)</strong>, I architected the <strong className="text-emerald-300">EY ML Playground</strong> — a full-pipeline no-code ML platform that automates data audits, target selections, hyperparameter tuning, and forecast visualisations, enabling enterprise teams to train and evaluate models seamlessly.
           </p>
 
           <p className="text-sm text-gray-400">
