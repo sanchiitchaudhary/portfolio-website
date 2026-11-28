@@ -1,179 +1,143 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { FiSun, FiMoon, FiMenu, FiX, FiFileText } from 'react-icons/fi';
-import { useTheme } from '@/context/ThemeContext';
-import { useActiveSection } from '@/hooks/useActiveSection';
-import profile from '@/data/profile.json';
-import clsx from 'clsx';
+import React, { useState } from 'react';
+import { FiCommand, FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
+import AudioDock from './AudioDock';
 
-const navLinks = [
-  { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
-];
-
-export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
-  const activeSection = useActiveSection();
+export default function Navbar({ onOpenCommandPalette, onOpenRecruiterModal }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleNav = (id) => {
-    setMobileOpen(false);
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+  const navLinks = [
+    { label: 'Work', href: '#projects' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'About', href: '#about' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Recruiter mode', href: '#recruiter', isModal: true },
+  ];
 
   return (
-    <motion.header
-      className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 pt-4 transition-all duration-300 pointer-events-none"
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-    >
-      <div className="max-w-6xl mx-auto pointer-events-auto">
-        <nav
-          className={clsx(
-            'flex items-center justify-between px-4 sm:px-6 py-2.5 rounded-2xl transition-all duration-300',
-            scrolled
-              ? 'glass-strong border-surface-700/40 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)]'
-              : 'glass border-white/10'
-          )}
-        >
-          {/* Logo */}
-          <motion.button
-            onClick={() => handleNav('hero')}
-            className="flex items-center gap-2 font-heading font-extrabold text-xl tracking-tight text-gradient cursor-pointer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-accent-600 to-cyan-400 flex items-center justify-center text-white text-xs font-black shadow-md">
-              SC
-            </span>
-            <span className="hidden sm:inline-block font-extrabold tracking-normal text-surface-100">
-              Sanchit<span className="text-accent-400">.</span>
-            </span>
-          </motion.button>
+    <header className="sticky top-0 z-40 w-full bg-[#080c09]/90 backdrop-blur-md border-b border-[#1f2e24]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        {/* Brand Logo */}
+        <a href="#" className="flex items-center gap-2 group">
+          <span className="px-2 py-0.5 rounded bg-[#121a15] border border-[#1f2e24] text-xs font-mono-tech text-emerald-400 group-hover:border-[#10b981] transition-colors">
+            s/c
+          </span>
+          <span className="font-mono-tech font-bold text-sm tracking-widest text-emerald-50">
+            SANCHIT<span className="text-[#10b981]">.</span>
+          </span>
+        </a>
 
-          {/* Desktop navigation links */}
-          <div className="hidden md:flex items-center gap-1 bg-surface-900/40 p-1 rounded-xl border border-surface-800/40">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <button
-                  key={link.id}
-                  onClick={() => handleNav(link.id)}
-                  className={clsx(
-                    'relative px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors duration-200 cursor-pointer',
-                    isActive ? 'text-white font-semibold' : 'text-surface-400 hover:text-surface-100'
-                  )}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeNavHighlight"
-                      className="absolute inset-0 bg-accent-600/80 rounded-lg shadow-[0_0_15px_rgba(124,58,237,0.5)]"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{link.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right actions */}
-          <div className="flex items-center gap-2">
-            {/* Quick Resume Link Button */}
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-6 text-xs font-mono-tech">
+          {navLinks.map((link, idx) => (
             <a
-              href={profile.resumeLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              download="Sanchit_Chaudhary_Resume.pdf"
-              className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-accent-600/10 text-accent-400 border border-accent-500/30 hover:bg-accent-600 hover:text-white transition-all duration-200 cursor-pointer shadow-sm"
+              key={idx}
+              href={link.href}
+              onClick={(e) => {
+                if (link.isModal) {
+                  e.preventDefault();
+                  onOpenRecruiterModal();
+                }
+              }}
+              className="text-gray-300 hover:text-[#10b981] transition-colors py-1 relative group"
             >
-              <FiFileText size={14} />
-              <span>Resume</span>
+              {link.label}
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#10b981] transition-all duration-300 group-hover:w-full"></span>
             </a>
+          ))}
 
-            {/* Theme toggle */}
-            <motion.button
-              onClick={toggleTheme}
-              className="p-2.5 rounded-xl text-surface-400 hover:text-accent-400 hover:bg-surface-800/50 transition-colors cursor-pointer border border-transparent hover:border-surface-700/50"
-              whileHover={{ scale: 1.08, rotate: 15 }}
-              whileTap={{ scale: 0.92 }}
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? <FiSun size={18} className="text-yellow-400" /> : <FiMoon size={18} className="text-accent-600" />}
-            </motion.button>
+          {/* Contact link */}
+          <a
+            href="mailto:sanchiitchaudhary@gmail.com"
+            className="px-3 py-1.5 rounded-lg bg-[#121c15] text-[#34d399] border border-[#1f2e24] hover:border-[#10b981] hover:glow-emerald transition-all flex items-center gap-1"
+          >
+            Contact <FiArrowUpRight className="text-xs" />
+          </a>
 
-            {/* Mobile menu toggle */}
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2.5 rounded-xl text-surface-400 hover:text-surface-100 hover:bg-surface-800/50 transition-colors cursor-pointer border border-transparent hover:border-surface-700/50"
-              aria-label="Toggle menu"
-            >
-              {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
-            </button>
-          </div>
+          {/* Command Launcher Button */}
+          <button
+            type="button"
+            onClick={() => onOpenCommandPalette(true)}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0d130f] border border-[#1f2e24] text-gray-400 hover:text-emerald-300 hover:border-[#2d4535] transition-all text-xs"
+          >
+            <FiCommand className="text-emerald-400" />
+            <span>Navigate</span>
+            <kbd className="px-1.5 py-0.5 text-[10px] rounded bg-[#121a15] border border-[#1f2e24] text-gray-400">
+              Ctrl K
+            </kbd>
+          </button>
         </nav>
 
-        {/* Mobile menu drawer */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              className="md:hidden mt-2 glass-strong rounded-2xl border border-surface-700/40 p-4 shadow-2xl overflow-hidden"
-              initial={{ height: 0, opacity: 0, scale: 0.95 }}
-              animate={{ height: 'auto', opacity: 1, scale: 1 }}
-              exit={{ height: 0, opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <div className="flex flex-col space-y-1">
-                {navLinks.map((link) => (
-                  <button
-                    key={link.id}
-                    onClick={() => handleNav(link.id)}
-                    className={clsx(
-                      'flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer',
-                      activeSection === link.id
-                        ? 'text-white bg-accent-600/80 font-semibold'
-                        : 'text-surface-300 hover:text-white hover:bg-surface-800/50'
-                    )}
-                  >
-                    <span>{link.label}</span>
-                    {activeSection === link.id && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                    )}
-                  </button>
-                ))}
+        {/* Mobile Hamburger Button */}
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onOpenCommandPalette(true)}
+            className="p-2 rounded-lg bg-[#0d130f] border border-[#1f2e24] text-emerald-400"
+            aria-label="Open command palette"
+          >
+            <FiCommand />
+          </button>
 
-                <div className="pt-2 mt-2 border-t border-surface-800/60">
-                  <a
-                    href={profile.resumeLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    download="Sanchit_Chaudhary_Resume.pdf"
-                    className="flex items-center justify-center gap-2 w-full py-2.5 px-4 text-xs font-semibold rounded-xl bg-accent-600/20 text-accent-300 border border-accent-500/30 hover:bg-accent-600 hover:text-white transition-all cursor-pointer"
-                  >
-                    <FiFileText size={15} />
-                    <span>Download Resume</span>
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="p-2 rounded-lg bg-[#0d130f] border border-[#1f2e24] text-gray-300 hover:text-emerald-400"
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+          </button>
+        </div>
       </div>
-    </motion.header>
+
+      {/* Audio dock widget */}
+      <AudioDock />
+
+      {/* Mobile Drawer Menu */}
+      {mobileOpen && (
+        <div className="md:hidden fixed inset-x-0 top-16 bg-[#080c09] border-b border-[#1f2e24] p-6 shadow-2xl z-50">
+          <p className="text-[10px] font-mono-tech text-emerald-500 uppercase tracking-widest mb-4">
+            EXPLORE PORTFOLIO
+          </p>
+          <div className="flex flex-col gap-4 font-mono-tech">
+            {navLinks.map((link, idx) => (
+              <a
+                key={idx}
+                href={link.href}
+                onClick={(e) => {
+                  setMobileOpen(false);
+                  if (link.isModal) {
+                    e.preventDefault();
+                    onOpenRecruiterModal();
+                  }
+                }}
+                className="flex items-center justify-between text-base text-gray-200 hover:text-[#10b981] py-2 border-b border-[#1f2e24]/50"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-xs text-emerald-500">0{idx + 1}</span>
+                  <span>{link.label}</span>
+                </div>
+                <FiArrowUpRight className="text-emerald-400" />
+              </a>
+            ))}
+            <a
+              href="mailto:sanchiitchaudhary@gmail.com"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-between text-base text-emerald-400 py-2"
+            >
+              <div className="flex items-center gap-3">
+                <span className="text-xs text-emerald-500">06</span>
+                <span>Contact</span>
+              </div>
+              <FiArrowUpRight className="text-emerald-400" />
+            </a>
+          </div>
+
+          <div className="mt-8 pt-4 border-t border-[#1f2e24] text-[11px] font-mono-tech text-gray-500 flex justify-between">
+            <span>INDIA / SOFTWARE & AI</span>
+            <span>SANCHIT CHAUDHARY</span>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }

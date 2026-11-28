@@ -1,136 +1,84 @@
-import { motion } from 'motion/react';
-import { FiDownload, FiAward, FiBookOpen, FiMapPin, FiCode } from 'react-icons/fi';
-import SectionWrapper from '@/components/SectionWrapper';
-import SkillTag from '@/components/SkillTag';
-import Button from '@/components/Button';
-import profile from '@/data/profile.json';
-import skills from '@/data/skills.json';
-
-const stats = [
-  { icon: FiBookOpen, label: 'Education', value: 'NSUT — B.Tech IT' },
-  { icon: FiAward, label: 'JEE Mains', value: '99th Percentile' },
-  { icon: FiCode, label: 'Hackathon', value: "Wreckathon '25 Winner" },
-];
+import React from 'react';
+import { FiLinkedin, FiArrowUpRight } from 'react-icons/fi';
 
 export default function About() {
-  // Flatten all skills for the tag display
-  const allSkills = skills.flatMap((cat) => cat.items).slice(0, 16);
-
   return (
-    <SectionWrapper id="about">
-      {/* Section header */}
-      <motion.div
-        className="text-center mb-16"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <span className="text-accent-400 font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full glass border border-accent-500/20 inline-block mb-3">
-          Behind the Code
-        </span>
-        <h2 className="text-3xl sm:text-4xl md:text-h2 font-bold text-gradient font-heading">About Me</h2>
-        <p className="text-surface-400 mt-3 max-w-xl mx-auto text-base">
-          Get to know the developer, engineer, and problem solver
+    <section id="about" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
+      {/* Section Header */}
+      <div className="border-b border-[#1f2e24] pb-6">
+        <p className="text-xs font-mono-tech text-emerald-500 uppercase tracking-widest">
+          02 / THE ENGINEER
         </p>
-      </motion.div>
+        <h2 className="text-3xl sm:text-5xl font-bold font-mono-tech text-emerald-50 tracking-tight mt-2">
+          Curiosity.<br />
+          Built into code<span className="text-[#10b981]">.</span>
+        </h2>
+      </div>
 
-      <div className="grid md:grid-cols-5 gap-10 lg:gap-16 items-center">
-        {/* Photo Card with 3D perspective effect */}
-        <motion.div
-          className="md:col-span-2 flex justify-center"
-          initial={{ opacity: 0, x: -40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="relative group">
-            {/* Ambient neon backdrop glow */}
-            <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-accent-600/40 via-cyan-500/30 to-pink-500/20 blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        {/* Left Styled Portrait Frame */}
+        <div className="lg:col-span-5">
+          <figure className="relative rounded-2xl bg-[#0d130f] border border-[#1f2e24] p-4 shadow-2xl overflow-hidden group hover:border-[#2d4535] transition-all">
+            <div className="relative h-80 sm:h-96 w-full rounded-xl bg-[#080c09] border border-[#1f2e24] flex flex-col items-center justify-center p-6 overflow-hidden">
+              <div className="absolute inset-0 ambient-grid opacity-30"></div>
+              
+              <div className="w-24 h-24 rounded-full bg-[#121c15] border-2 border-[#10b981] flex items-center justify-center text-[#10b981] text-3xl font-mono-tech font-bold glow-emerald z-10 mb-4">
+                SC
+              </div>
 
-            {/* Glass frame */}
-            <div className="relative glass rounded-3xl p-3 overflow-hidden border border-white/15 shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
-              <img
-                src={profile.profilePhoto}
-                alt={profile.name}
-                className="w-64 h-72 sm:w-72 sm:h-84 object-cover rounded-2xl grayscale group-hover:grayscale-0 transition-all duration-700"
-              />
+              <h3 className="text-xl font-bold font-mono-tech text-emerald-100 z-10">Sanchit Chaudhary</h3>
+              <p className="text-xs font-mono-tech text-emerald-400 z-10 mt-1">Software & AI Engineer</p>
 
-              <div className="absolute inset-0 bg-gradient-to-t from-surface-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity duration-500" />
+              <div className="mt-6 flex items-center gap-2 z-10">
+                <span className="px-3 py-1 rounded-full bg-[#121c15] border border-[#1f2e24] text-[11px] font-mono-tech text-gray-300">
+                  INDIA
+                </span>
+                <span className="px-3 py-1 rounded-full bg-[#121c15] border border-[#1f2e24] text-[11px] font-mono-tech text-emerald-400">
+                  EY INTERN ALUMNI
+                </span>
+              </div>
             </div>
 
-            {/* Floating Location Badge */}
-            <motion.div
-              className="absolute -bottom-4 -right-4 glass-strong rounded-2xl px-4 py-2 text-xs font-bold text-accent-300 flex items-center gap-1.5 shadow-xl border border-accent-500/30"
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <FiMapPin className="text-pink-400" size={14} />
-              <span>{profile.location}</span>
-            </motion.div>
-          </div>
-        </motion.div>
+            <figcaption className="mt-3 flex items-center justify-between text-xs font-mono-tech text-gray-400 px-2">
+              <span>Sanchit Chaudhary</span>
+              <span className="text-emerald-500">IND / FULL-STACK & AI</span>
+            </figcaption>
+          </figure>
+        </div>
 
-        {/* Bio + Stats + Tech tags */}
-        <motion.div
-          className="md:col-span-3 space-y-6"
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-surface-100 font-heading">
-            Hello! I'm <span className="text-gradient">{profile.name.split(' ')[0]}</span>
-          </h3>
-
-          <p className="text-surface-400 leading-relaxed text-base sm:text-lg">
-            {profile.bio}
+        {/* Right Content Bio */}
+        <div className="lg:col-span-7 space-y-6 text-gray-300 font-sans leading-relaxed">
+          <p className="text-base sm:text-lg">
+            Software Engineer specializing in full-stack development, machine learning platforms, time-series forecasting, and cloud architecture.
           </p>
 
-          {/* Quick Stat Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            {stats.map((st, i) => {
-              const Icon = st.icon;
-              return (
-                <div key={i} className="glass p-3.5 rounded-xl border-surface-700/40 flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-accent-600/15 text-accent-400">
-                    <Icon size={18} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase font-mono tracking-wider text-surface-500">{st.label}</p>
-                    <p className="text-xs font-bold text-surface-100">{st.value}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <p className="text-sm text-gray-400">
+            During my AI/ML Internship at <strong className="text-emerald-300">EY (Ernst & Young)</strong>, I architected the <strong className="text-emerald-300">EY ML Playground</strong> — a full-pipeline no-code ML platform that automates data audits, target selections, hyperparameter tuning, and forecast visualisations. I also engineered <strong className="text-emerald-300">OpEx Studio</strong> for a Takeda × EY consulting engagement, integrating Dynamic Time Warping (DTW) to route time-series spend curves across ARIMA, Prophet, and LightGBM models.
+          </p>
 
-          <div className="pt-2">
-            <Button
-              href={profile.resumeLink}
-              variant="secondary"
+          <p className="text-sm text-gray-400">
+            My engineering philosophy centers on clean code architecture, mathematically grounded algorithms, performant APIs, and building tools that make complex AI systems accessible and intuitive.
+          </p>
+
+          <div className="pt-4 flex flex-wrap items-center gap-4 font-mono-tech text-xs">
+            <a
+              href="https://linkedin.com/in/sanchitchaudhary"
               target="_blank"
-              rel="noopener noreferrer"
-              download="Sanchit_Chaudhary_Resume.pdf"
+              rel="noreferrer"
+              className="px-5 py-3 rounded-xl bg-[#10b981] text-black font-semibold hover:bg-[#34d399] transition-all flex items-center gap-2 glow-emerald"
             >
-              <FiDownload size={16} />
-              <span>Download Resume</span>
-            </Button>
-          </div>
+              <FiLinkedin /> Connect on LinkedIn <FiArrowUpRight />
+            </a>
 
-          {/* Quick tech tags */}
-          <div className="pt-4">
-            <p className="text-xs font-bold text-surface-500 uppercase tracking-widest mb-3 font-mono">
-              Core Technologies
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {allSkills.map((skill, i) => (
-                <SkillTag key={skill} name={skill} index={i} />
-              ))}
-            </div>
+            <a
+              href="mailto:sanchiitchaudhary@gmail.com"
+              className="px-5 py-3 rounded-xl bg-[#121a15] text-emerald-300 border border-[#1f2e24] hover:border-[#10b981] transition-all flex items-center gap-2"
+            >
+              Send an email <FiArrowUpRight />
+            </a>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }
